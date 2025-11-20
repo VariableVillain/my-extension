@@ -10,27 +10,84 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Theme Toggle Button -->
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="5"></circle>
-      <line x1="12" y1="1" x2="12" y2="3"></line>
-      <line x1="12" y1="21" x2="12" y2="23"></line>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-      <line x1="1" y1="12" x2="3" y2="12"></line>
-      <line x1="21" y1="12" x2="23" y2="12"></line>
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-    </svg>
-    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-    </svg>
-  </button>
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+  
+  <!-- Floating Particles -->
+  <canvas id="particlesCanvas"></canvas>
+  
+  <!-- Cursor Glow Effect -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Theme Controls -->
+  <div class="theme-controls">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+      <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+    
+    <button class="color-picker-toggle" id="colorPickerToggle" aria-label="Choose color theme">
+      🎨
+    </button>
+  </div>
+
+  <!-- Color Theme Picker -->
+  <div class="color-picker-panel" id="colorPickerPanel">
+    <div class="color-picker-header">Choose Your Theme</div>
+    <div class="color-themes">
+      <button class="color-theme" data-theme="purple">
+        <span class="theme-preview" style="background: linear-gradient(135deg, #6366f1, #818cf8);"></span>
+        <span>Purple</span>
+      </button>
+      <button class="color-theme" data-theme="blue">
+        <span class="theme-preview" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);"></span>
+        <span>Blue</span>
+      </button>
+      <button class="color-theme" data-theme="green">
+        <span class="theme-preview" style="background: linear-gradient(135deg, #10b981, #34d399);"></span>
+        <span>Green</span>
+      </button>
+      <button class="color-theme" data-theme="pink">
+        <span class="theme-preview" style="background: linear-gradient(135deg, #ec4899, #f472b6);"></span>
+        <span>Pink</span>
+      </button>
+      <button class="color-theme" data-theme="orange">
+        <span class="theme-preview" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);"></span>
+        <span>Orange</span>
+      </button>
+      <button class="color-theme" data-theme="red">
+        <span class="theme-preview" style="background: linear-gradient(135deg, #ef4444, #f87171);"></span>
+        <span>Red</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Quote Widget - Top Right -->
+  <!-- <div class="floating-quote" id="floatingQuote">
+    <div class="quote-icon">💭</div>
+    <div class="quote-text" id="quoteText">Loading inspiration...</div>
+    <div class="quote-author" id="quoteAuthor"></div>
+  </div> -->
 
   <div class="container">
     <!-- Left Sidebar: Bookmarks -->
-    <aside class="sidebar">
+    <aside class="sidebar glass-card">
       <div class="sidebar-header">
         <h2>📚 Bookmarks</h2>
       </div>
@@ -39,11 +96,17 @@
       </div>
     </aside>
 
-    <!-- Center: Search -->
+    <!-- Center: Clock, Date, Search -->
     <main class="main-content">
-      <div class="search-section">
-        <h1 class="greeting" id="greeting">Good Morning</h1>
-        <div class="search-wrapper">
+      <div class="center-section">
+        <!-- Clock -->
+        <div class="clock-display glass-card">
+          <div class="clock" id="clock">12:00:00 PM</div>
+          <div class="date" id="date">Loading...</div>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="search-wrapper glass-card">
           <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <path d="m21 21-4.35-4.35"></path>
@@ -56,97 +119,52 @@
             autofocus
           >
         </div>
+
+        <!-- Right Widgets Section -->
+        <div class="widgets-section">
+          <!-- Weather Widget -->
+          <div class="widget glass-card">
+            <div class="widget-header">
+              <span class="widget-icon">🌤️</span>
+              <span class="widget-title">Weather</span>
+            </div>
+            <div class="weather-temp" id="weatherTemp">--°</div>
+            <div class="weather-desc" id="weatherDesc">Loading...</div>
+          </div>
+
+          <!-- Timer Widget -->
+          <div class="widget glass-card">
+            <div class="widget-header">
+              <span class="widget-icon">⏱️</span>
+              <span class="widget-title">Focus Timer</span>
+            </div>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-controls">
+              <button class="timer-btn" id="timerStart">Start</button>
+              <button class="timer-btn" id="timerReset">Reset</button>
+            </div>
+          </div>
+
+          <!-- Stats Widget -->
+          <div class="widget glass-card">
+            <div class="widget-header">
+              <span class="widget-icon">📊</span>
+              <span class="widget-title">Today's Stats</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-value" id="tabsOpened">0</div>
+                <div class="stat-label">Tabs</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="searchesMade">0</div>
+                <div class="stat-label">Searches</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </main>
-
-    <!-- Right Sidebar: Widgets -->
-    <aside class="widgets">
-      <!-- Clock Widget -->
-      <div class="widget clock-widget">
-        <div class="clock" id="clock">00:00:00</div>
-        <div class="date" id="date">Loading...</div>
-      </div>
-
-      <!-- Weather Widget -->
-      <div class="widget weather-widget">
-        <div class="widget-header">
-          <span class="widget-icon">🌤️</span>
-          <span class="widget-title">Weather</span>
-        </div>
-        <div class="weather-content" id="weatherContent">
-          <div class="weather-temp" id="weatherTemp">--°</div>
-          <div class="weather-desc" id="weatherDesc">Loading weather...</div>
-          <div class="weather-location" id="weatherLocation">📍 Your Location</div>
-        </div>
-      </div>
-
-      <!-- Quick Links Widget -->
-      <div class="widget links-widget">
-        <div class="widget-header">
-          <span class="widget-icon">⚡</span>
-          <span class="widget-title">Quick Links</span>
-        </div>
-        <div class="quick-links">
-          <a href="https://gmail.com" class="quick-link" target="_blank">
-            <span class="link-icon">📧</span>
-            <span>Gmail</span>
-          </a>
-          <a href="https://youtube.com" class="quick-link" target="_blank">
-            <span class="link-icon">📺</span>
-            <span>YouTube</span>
-          </a>
-          <a href="https://github.com" class="quick-link" target="_blank">
-            <span class="link-icon">💻</span>
-            <span>GitHub</span>
-          </a>
-          <a href="https://twitter.com" class="quick-link" target="_blank">
-            <span class="link-icon">🐦</span>
-            <span>Twitter</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Quote Widget -->
-      <div class="widget quote-widget">
-        <div class="widget-header">
-          <span class="widget-icon">💭</span>
-          <span class="widget-title">Daily Inspiration</span>
-        </div>
-        <div class="quote-text" id="quoteText">Loading inspiration...</div>
-        <div class="quote-author" id="quoteAuthor"></div>
-      </div>
-
-      <!-- Focus Timer Widget -->
-      <div class="widget timer-widget">
-        <div class="widget-header">
-          <span class="widget-icon">⏱️</span>
-          <span class="widget-title">Focus Timer</span>
-        </div>
-        <div class="timer-display" id="timerDisplay">25:00</div>
-        <div class="timer-controls">
-          <button class="timer-btn" id="timerStart">Start</button>
-          <button class="timer-btn" id="timerReset">Reset</button>
-        </div>
-      </div>
-
-      <!-- Productivity Stats Widget -->
-      <div class="widget stats-widget">
-        <div class="widget-header">
-          <span class="widget-icon">📊</span>
-          <span class="widget-title">Today's Stats</span>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-value" id="tabsOpened">0</div>
-            <div class="stat-label">Tabs Opened</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value" id="searchesMade">0</div>
-            <div class="stat-label">Searches</div>
-          </div>
-        </div>
-      </div>
-    </aside>
   </div>
 
   <script src="script.js"></script>
