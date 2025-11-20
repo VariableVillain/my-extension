@@ -313,16 +313,18 @@ body.light-mode .theme-toggle .moon-icon { display: none; }
 /* Floating Quote */
 .floating-quote {
   position: fixed;
-  top: 32px;
-  left: 32px;
-  max-width: 400px;
+  /* Place on the top-right below theme controls to avoid covering left sidebar */
+  top: 104px;
+  right: 32px;
+  left: auto;
+  max-width: 360px;
   background: var(--glass-bg);
   backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
   border-radius: 20px;
-  padding: 24px;
+  padding: 20px;
   box-shadow: 0 8px 32px var(--shadow);
-  z-index: 100;
+  z-index: 995;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -330,6 +332,26 @@ body.light-mode .theme-toggle .moon-icon { display: none; }
   transform: translateY(-4px);
   box-shadow: 0 12px 48px var(--shadow);
   border-color: var(--theme-primary);
+}
+
+/* Responsive: move quote to bottom-right on narrower viewports to avoid covering content */
+@media (max-width: 900px) {
+  .floating-quote {
+    top: auto;
+    right: 16px;
+    bottom: 16px;
+    left: auto;
+    max-width: 320px;
+    padding: 16px;
+    opacity: 0.95;
+  }
+}
+
+/* Very small screens: hide the floating quote to prevent overlap */
+@media (max-width: 480px) {
+  .floating-quote {
+    display: none;
+  }
 }
 
 .quote-icon {

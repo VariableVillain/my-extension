@@ -213,8 +213,11 @@ function initStats() {
   stats.tabs++;
   localStorage.setItem(statsKey, JSON.stringify(stats));
   
-  document.getElementById('tabsOpened').textContent = stats.tabs;
-  document.getElementById('searchesMade').textContent = stats.searches;
+  // Safely update display only if elements are present (stats widget may be removed)
+  const tabsEl = document.getElementById('tabsOpened');
+  const searchesEl = document.getElementById('searchesMade');
+  if (tabsEl) tabsEl.textContent = stats.tabs;
+  if (searchesEl) searchesEl.textContent = stats.searches;
   
   return stats;
 }
@@ -225,7 +228,8 @@ function incrementSearchCount() {
   let stats = JSON.parse(localStorage.getItem(statsKey) || '{"tabs": 0, "searches": 0}');
   stats.searches++;
   localStorage.setItem(statsKey, JSON.stringify(stats));
-  document.getElementById('searchesMade').textContent = stats.searches;
+  const searchesEl = document.getElementById('searchesMade');
+  if (searchesEl) searchesEl.textContent = stats.searches;
 }
 
 // ==================== Timer ====================
