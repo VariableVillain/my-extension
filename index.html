@@ -1,162 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New Tab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <!-- Animated Background -->
-  <div class="animated-bg">
-    <div class="gradient-orb orb-1"></div>
-    <div class="gradient-orb orb-2"></div>
-    <div class="gradient-orb orb-3"></div>
-  </div>
-  
-  <!-- Floating Particles -->
-  <canvas id="particlesCanvas"></canvas>
-  
-  <!-- Cursor Glow Effect -->
-  <div class="cursor-glow" id="cursorGlow"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Tab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="gradient-orb orb-3"></div>
+    </div>
 
-  <!-- Theme Controls -->
-  <div class="theme-controls">
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="5"></circle>
-        <line x1="12" y1="1" x2="12" y2="3"></line>
-        <line x1="12" y1="21" x2="12" y2="23"></line>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-        <line x1="1" y1="12" x2="3" y2="12"></line>
-        <line x1="21" y1="12" x2="23" y2="12"></line>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-      </svg>
-      <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>
-    </button>
-    
-    <button class="color-picker-toggle" id="colorPickerToggle" aria-label="Choose color theme">
-      🎨
-    </button>
-  </div>
+    <!-- Floating Particles -->
+    <canvas id="particlesCanvas"></canvas>
 
-  <!-- Color Theme Picker -->
-  <div class="color-picker-panel" id="colorPickerPanel">
-    <div class="color-picker-header">Choose Your Theme</div>
-    <div class="color-themes">
-      <button class="color-theme" data-theme="purple">
-        <span class="theme-preview" style="background: linear-gradient(135deg, #6366f1, #818cf8);"></span>
-        <span>Purple</span>
+    <!-- Cursor Glow Effect -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Theme Controls -->
+    <div class="theme-controls">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg
+          class="sun-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg
+          class="moon-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
       </button>
-      <button class="color-theme" data-theme="blue">
-        <span class="theme-preview" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);"></span>
-        <span>Blue</span>
-      </button>
-      <button class="color-theme" data-theme="green">
-        <span class="theme-preview" style="background: linear-gradient(135deg, #10b981, #34d399);"></span>
-        <span>Green</span>
-      </button>
-      <button class="color-theme" data-theme="pink">
-        <span class="theme-preview" style="background: linear-gradient(135deg, #ec4899, #f472b6);"></span>
-        <span>Pink</span>
-      </button>
-      <button class="color-theme" data-theme="orange">
-        <span class="theme-preview" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);"></span>
-        <span>Orange</span>
-      </button>
-      <button class="color-theme" data-theme="red">
-        <span class="theme-preview" style="background: linear-gradient(135deg, #ef4444, #f87171);"></span>
-        <span>Red</span>
+
+      <button
+        class="color-picker-toggle"
+        id="colorPickerToggle"
+        aria-label="Choose color theme"
+      >
+        🎨
       </button>
     </div>
-  </div>
 
-  <!-- (Floating quote moved into the widgets area — removed from fixed top) -->
-
-  <div class="container">
-    <!-- Left Sidebar: Bookmarks -->
-    <aside class="sidebar glass-card">
-      <div class="sidebar-header">
-        <h2>📚 Bookmarks</h2>
+    <!-- Color Theme Picker -->
+    <div class="color-picker-panel" id="colorPickerPanel">
+      <div class="color-picker-header">Choose Your Theme</div>
+      <div class="color-themes">
+        <button class="color-theme" data-theme="purple">
+          <span
+            class="theme-preview"
+            style="background: linear-gradient(135deg, #6366f1, #818cf8)"
+          ></span>
+          <span>Purple</span>
+        </button>
+        <button class="color-theme" data-theme="blue">
+          <span
+            class="theme-preview"
+            style="background: linear-gradient(135deg, #3b82f6, #60a5fa)"
+          ></span>
+          <span>Blue</span>
+        </button>
+        <button class="color-theme" data-theme="green">
+          <span
+            class="theme-preview"
+            style="background: linear-gradient(135deg, #10b981, #34d399)"
+          ></span>
+          <span>Green</span>
+        </button>
+        <button class="color-theme" data-theme="pink">
+          <span
+            class="theme-preview"
+            style="background: linear-gradient(135deg, #ec4899, #f472b6)"
+          ></span>
+          <span>Pink</span>
+        </button>
+        <button class="color-theme" data-theme="orange">
+          <span
+            class="theme-preview"
+            style="background: linear-gradient(135deg, #f59e0b, #fbbf24)"
+          ></span>
+          <span>Orange</span>
+        </button>
+        <button class="color-theme" data-theme="red">
+          <span
+            class="theme-preview"
+            style="background: linear-gradient(135deg, #ef4444, #f87171)"
+          ></span>
+          <span>Red</span>
+        </button>
       </div>
-      <div class="bookmarks-container" id="bookmarksContainer">
-        <div class="loading">Loading bookmarks...</div>
-      </div>
-    </aside>
+    </div>
 
-    <!-- Center: Clock, Date, Search -->
-    <main class="main-content">
-      <div class="center-section">
-        <!-- Clock -->
-        <div class="clock-display glass-card">
-          <div class="clock" id="clock">12:00:00 PM</div>
-          <div class="date" id="date">Loading...</div>
-        </div>
-        
-        <!-- Search Bar -->
-        <div class="search-wrapper glass-card">
-          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.35-4.35"></path>
-          </svg>
-          <input 
-            type="text" 
-            id="searchInput" 
-            class="search-input" 
-            placeholder="Search Google or type a URL"
-            autofocus
-          >
-        </div>
+    <!-- (Floating quote moved into the widgets area — removed from fixed top) -->
 
-        <!-- Right Widgets Section -->
-        <div class="widgets-section">
-          <!-- Weather Widget -->
-          <div class="widget glass-card">
-            <div class="widget-header">
-              <span class="widget-icon">🌤️</span>
-              <span class="widget-title">Weather</span>
-            </div>
-            <div class="weather-temp" id="weatherTemp">--°</div>
-            <div class="weather-desc" id="weatherDesc">Loading...</div>
+    <div class="container">
+      <!-- Left Sidebar: Bookmarks -->
+      <aside class="sidebar glass-card">
+        <div class="sidebar-header">
+          <h2>📚 Bookmarks</h2>
+        </div>
+        <div class="bookmarks-container" id="bookmarksContainer">
+          <div class="loading">Loading bookmarks...</div>
+        </div>
+      </aside>
+
+      <!-- Center: Clock, Date, Search -->
+      <main class="main-content">
+        <div class="center-section">
+          <!-- Clock -->
+          <div class="clock-display glass-card">
+            <div class="clock" id="clock">12:00:00 PM</div>
+            <div class="date" id="date">Loading...</div>
           </div>
 
-          <!-- Timer Widget -->
-          <div class="widget glass-card">
-            <div class="widget-header">
-              <span class="widget-icon">⏱️</span>
-              <span class="widget-title">Focus Timer</span>
-            </div>
-            <div class="timer-display" id="timerDisplay">25:00</div>
-            <div class="timer-controls">
-              <button class="timer-btn" id="timerStart">Start</button>
-              <button class="timer-btn" id="timerReset">Reset</button>
-            </div>
+          <!-- Search Bar -->
+          <div class="search-wrapper glass-card">
+            <svg
+              class="search-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search Google or type a URL"
+              autofocus
+            />
           </div>
 
-          <!-- Stats Widget -->
-          <!-- Quote Widget (moved into widgets area) -->
-          <div class="widget glass-card">
-            <div class="widget-header">
-              <span class="widget-icon">💭</span>
-              <span class="widget-title">Inspiration</span>
+          <!-- Right Widgets Section -->
+          <div class="widgets-section">
+            <!-- Weather Widget -->
+            <div class="widget glass-card">
+              <div class="widget-header">
+                <span class="widget-icon">🌤️</span>
+                <span class="widget-title">Weather</span>
+              </div>
+              <div class="weather-temp" id="weatherTemp">--°</div>
+              <div class="weather-desc" id="weatherDesc">Loading...</div>
             </div>
-            <div class="quote-widget">
-              <div class="quote-text" id="quoteText">Loading inspiration...</div>
-              <div class="quote-author" id="quoteAuthor"></div>
+
+            <!-- Timer Widget -->
+            <div class="widget glass-card">
+              <div class="widget-header">
+                <span class="widget-icon">⏱️</span>
+                <span class="widget-title">Focus Timer</span>
+              </div>
+              <div class="timer-display" id="timerDisplay">25:00</div>
+              <div class="timer-controls">
+                <button class="timer-btn" id="timerStart">Start</button>
+                <button class="timer-btn" id="timerReset">Reset</button>
+              </div>
+            </div>
+
+            <!-- Stats Widget -->
+            <!-- Quote Widget (moved into widgets area) -->
+            <div class="widget glass-card">
+              <div class="widget-header">
+                <span class="widget-icon">💭</span>
+                <span class="widget-title">Inspiration</span>
+              </div>
+              <div class="quote-widget">
+                <div class="quote-text" id="quoteText">
+                  Loading inspiration...
+                </div>
+                <div class="quote-author" id="quoteAuthor"></div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </main>
-  </div>
+      </main>
+    </div>
 
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
