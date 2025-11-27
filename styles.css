@@ -88,7 +88,7 @@ body.light-mode {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
@@ -106,7 +106,11 @@ body {
   height: 100%;
   overflow: hidden;
   z-index: -2;
-  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--bg-primary) 0%,
+    var(--bg-secondary) 100%
+  );
 }
 
 .gradient-orb {
@@ -145,10 +149,19 @@ body {
 }
 
 @keyframes float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  25% { transform: translate(50px, 100px) scale(1.1); }
-  50% { transform: translate(-50px, 50px) scale(0.9); }
-  75% { transform: translate(100px, -50px) scale(1.05); }
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(50px, 100px) scale(1.1);
+  }
+  50% {
+    transform: translate(-50px, 50px) scale(0.9);
+  }
+  75% {
+    transform: translate(100px, -50px) scale(1.05);
+  }
 }
 
 /* Particles Canvas */
@@ -207,7 +220,8 @@ body:hover .cursor-glow {
   z-index: 1000;
 }
 
-.theme-toggle, .color-picker-toggle {
+.theme-toggle,
+.color-picker-toggle {
   width: 56px;
   height: 56px;
   border-radius: 50%;
@@ -222,7 +236,8 @@ body:hover .cursor-glow {
   box-shadow: 0 4px 12px var(--shadow);
 }
 
-.theme-toggle:hover, .color-picker-toggle:hover {
+.theme-toggle:hover,
+.color-picker-toggle:hover {
   transform: scale(1.1) rotate(10deg);
   border-color: var(--theme-primary);
   box-shadow: 0 8px 24px var(--theme-glow);
@@ -232,10 +247,20 @@ body:hover .cursor-glow {
   font-size: 1.5rem;
 }
 
-.theme-toggle .sun-icon { display: none; color: var(--text-primary); }
-.theme-toggle .moon-icon { display: block; color: var(--text-primary); }
-body.light-mode .theme-toggle .sun-icon { display: block; }
-body.light-mode .theme-toggle .moon-icon { display: none; }
+.theme-toggle .sun-icon {
+  display: none;
+  color: var(--text-primary);
+}
+.theme-toggle .moon-icon {
+  display: block;
+  color: var(--text-primary);
+}
+body.light-mode .theme-toggle .sun-icon {
+  display: block;
+}
+body.light-mode .theme-toggle .moon-icon {
+  display: none;
+}
 
 /* Color Picker Panel */
 .color-picker-panel {
@@ -289,7 +314,7 @@ body.light-mode .theme-toggle .moon-icon { display: none; }
   font-weight: 500;
   color: var(--text-primary);
   transition: all 0.3s ease;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 .theme-preview {
@@ -437,12 +462,12 @@ body.light-mode .theme-toggle .moon-icon { display: none; }
 }
 
 .folder-title::before {
-  content: '📁';
+  content: "📁";
   font-size: 1.1rem;
 }
 
 .folder-title::after {
-  content: '›';
+  content: "›";
   margin-left: auto;
   font-size: 1.2rem;
   transition: transform 0.3s ease;
@@ -468,8 +493,21 @@ body.light-mode .theme-toggle .moon-icon { display: none; }
 }
 
 .folder-content.expanded {
-  max-height: 1000px;
+  /* Allow expanded folder to grow but limit to viewport height so content remains accessible
+     Use internal scrolling for very large folders to avoid breaking layout */
+  max-height: calc(100vh - 220px);
+  overflow: auto;
+  padding-right: 8px; /* space for scrollbar */
 }
+
+/* Hide internal scrollbar visuals but keep scrolling functional */
+.folder-content.expanded {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.folder-content.expanded::-webkit-scrollbar {
+  display: none;
+} /* WebKit */
 
 .bookmark-item {
   display: flex;
@@ -481,6 +519,7 @@ body.light-mode .theme-toggle .moon-icon { display: none; }
   border-radius: 12px;
   transition: all 0.3s ease;
   border: 1px solid transparent;
+  position: relative; /* for hover details */
 }
 
 .bookmark-item:hover {
@@ -488,6 +527,76 @@ body.light-mode .theme-toggle .moon-icon { display: none; }
   border-color: var(--theme-primary);
   color: var(--text-primary);
   transform: translateX(4px);
+}
+
+/* Bookmark hover details (tooltip-like) */
+.bookmark-details {
+  display: none;
+  position: absolute;
+  /* Place details below the bookmark item so they are not clipped by the folder's scroll container */
+  left: 0;
+  top: calc(100% + 8px);
+  transform: none;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 10px 12px;
+  border-radius: 10px;
+  min-width: 220px;
+  box-shadow: 0 8px 24px var(--shadow);
+  z-index: 1200;
+  color: var(--text-primary);
+  white-space: normal;
+  font-size: 0.9rem;
+}
+
+/* Global tooltip (appended to body) for showing bookmark details on the right */
+.global-bookmark-tooltip {
+  display: none;
+  position: fixed;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 10px 12px;
+  border-radius: 10px;
+  min-width: 220px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  z-index: 2000;
+  color: var(--text-primary);
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.global-bookmark-tooltip .details-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.global-bookmark-tooltip .details-url {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+.bookmark-details .details-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+.bookmark-details .details-url {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+.bookmark-item:hover .bookmark-details {
+  display: block;
+}
+
+/* Responsive: if there is not enough space on the right, show details below the item */
+@media (max-width: 900px) {
+  .bookmark-details {
+    left: 0;
+    top: calc(100% + 8px);
+    transform: none;
+    min-width: 200px;
+  }
 }
 
 .bookmark-icon {
@@ -535,7 +644,11 @@ body.light-mode .theme-toggle .moon-icon { display: none; }
 .clock {
   font-size: 5rem;
   font-weight: 700;
-  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start),
+    var(--gradient-end)
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -574,14 +687,15 @@ body.light-mode .theme-toggle .moon-icon { display: none; }
   border: none;
   color: var(--text-primary);
   outline: none;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 .search-input::placeholder {
   color: var(--text-secondary);
 }
 
-.search-wrapper:hover, .search-wrapper:focus-within {
+.search-wrapper:hover,
+.search-wrapper:focus-within {
   border-color: var(--theme-primary);
   box-shadow: 0 12px 48px var(--theme-glow);
 }
@@ -655,7 +769,7 @@ body.light-mode .theme-toggle .moon-icon { display: none; }
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 .timer-btn:hover {
@@ -698,13 +812,13 @@ body.light-mode .theme-toggle .moon-icon { display: none; }
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
   }
-  
+
   .floating-quote {
     position: static;
     max-width: 100%;
     margin-bottom: 20px;
   }
-  
+
   .clock {
     font-size: 4rem;
   }
@@ -715,16 +829,17 @@ body.light-mode .theme-toggle .moon-icon { display: none; }
     top: 16px;
     right: 16px;
   }
-  
-  .theme-toggle, .color-picker-toggle {
+
+  .theme-toggle,
+  .color-picker-toggle {
     width: 48px;
     height: 48px;
   }
-  
+
   .clock {
     font-size: 3rem;
   }
-  
+
   .widgets-section {
     grid-template-columns: 1fr;
   }

@@ -354,7 +354,85 @@ function createBookmarkElement(bookmark) {
   a.appendChild(icon);
   a.appendChild(title);
 
+  // Store data attrs for tooltip usage and attach hover handlers
+  a.dataset.title = bookmark.title || bookmark.url || "";
+  a.dataset.url = bookmark.url || "";
+
+  a.addEventListener("mouseenter", () => showBookmarkTooltip(a));
+  a.addEventListener("mouseleave", () => hideBookmarkTooltip());
+  a.addEventListener("mousemove", () => moveBookmarkTooltip(a));
+
   return a;
+}
+
+// ---------------- Global Bookmark Tooltip ----------------
+let globalBookmarkTooltip = null;
+
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function ensureGlobalTooltip() {
+  if (globalBookmarkTooltip) return;
+  globalBookmarkTooltip = document.createElement("div");
+  globalBookmarkTooltip.className = "global-bookmark-tooltip";
+  globalBookmarkTooltip.style.display = "none";
+  document.body.appendChild(globalBookmarkTooltip);
+}
+
+function showBookmarkTooltip(anchor) {
+  ensureGlobalTooltip();
+  const title = escapeHtml(anchor.dataset.title || "");
+  const url = escapeHtml(anchor.dataset.url || "");
+  globalBookmarkTooltip.innerHTML = `<div class="details-title">${title}</div><div class="details-url">${url}</div>`;
+  globalBookmarkTooltip.style.display = "block";
+  globalBookmarkTooltip.style.opacity = "0";
+
+  // Position on next animation frame after content is rendered
+  requestAnimationFrame(() => {
+    const rect = anchor.getBoundingClientRect();
+    const ttRect = globalBookmarkTooltip.getBoundingClientRect();
+    // Preferred: right side of the anchor
+    let left = rect.right + 12;
+    // If not enough room, place to the left
+    if (left + ttRect.width > window.innerWidth - 8) {
+      left = rect.left - ttRect.width - 12;
+    }
+    // Vertically center relative to the anchor
+    let top = rect.top + (rect.height - ttRect.height) / 2;
+    // Clamp to viewport
+    top = Math.max(8, Math.min(top, window.innerHeight - ttRect.height - 8));
+
+    globalBookmarkTooltip.style.left = `${left}px`;
+    globalBookmarkTooltip.style.top = `${top}px`;
+    globalBookmarkTooltip.style.opacity = "1";
+  });
+}
+
+function moveBookmarkTooltip(anchor) {
+  if (!globalBookmarkTooltip || globalBookmarkTooltip.style.display === "none")
+    return;
+  const rect = anchor.getBoundingClientRect();
+  const ttRect = globalBookmarkTooltip.getBoundingClientRect();
+  let left = rect.right + 12;
+  if (left + ttRect.width > window.innerWidth - 8) {
+    left = rect.left - ttRect.width - 12;
+  }
+  let top = rect.top + (rect.height - ttRect.height) / 2;
+  top = Math.max(8, Math.min(top, window.innerHeight - ttRect.height - 8));
+  globalBookmarkTooltip.style.left = `${left}px`;
+  globalBookmarkTooltip.style.top = `${top}px`;
+}
+
+function hideBookmarkTooltip() {
+  if (!globalBookmarkTooltip) return;
+  globalBookmarkTooltip.style.display = "none";
 }
 
 function processBookmarks(bookmarkNodes, container, depth = 0) {
