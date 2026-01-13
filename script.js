@@ -556,10 +556,7 @@ function init() {
     .getElementById("searchInput")
     .addEventListener("keypress", handleSearch);
   document.getElementById("searchInput").focus();
-
-  if ("Notification" in window && Notification.permission === "default") {
-    Notification.requestPermission();
-  }
+  // Do not auto-request notification permission on load to avoid browser prompts.
 }
 
 if (document.readyState === "loading") {
