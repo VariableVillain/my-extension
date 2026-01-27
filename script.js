@@ -99,22 +99,118 @@ function initColorPicker() {
 
   // Define color themes with their data
   const themes = [
-    { name: "Purple", key: "purple", startColor: "#6366f1", endColor: "#818cf8", angle: 270 },
-    { name: "Indigo", key: "indigo", startColor: "#4f46e5", endColor: "#6366f1", angle: 285 },
-    { name: "Violet", key: "violet", startColor: "#7c3aed", endColor: "#a78bfa", angle: 300 },
-    { name: "Fuchsia", key: "fuchsia", startColor: "#d946ef", endColor: "#e879f9", angle: 315 },
-    { name: "Pink", key: "pink", startColor: "#ec4899", endColor: "#f472b6", angle: 330 },
-    { name: "Rose", key: "rose", startColor: "#f43f5e", endColor: "#fb7185", angle: 345 },
-    { name: "Red", key: "red", startColor: "#ef4444", endColor: "#f87171", angle: 0 },
-    { name: "Orange", key: "orange", startColor: "#f59e0b", endColor: "#fbbf24", angle: 30 },
-    { name: "Amber", key: "amber", startColor: "#f59e0b", endColor: "#fbbf24", angle: 45 },
-    { name: "Lime", key: "lime", startColor: "#84cc16", endColor: "#a3e635", angle: 75 },
-    { name: "Green", key: "green", startColor: "#10b981", endColor: "#34d399", angle: 120 },
-    { name: "Emerald", key: "emerald", startColor: "#059669", endColor: "#10b981", angle: 135 },
-    { name: "Teal", key: "teal", startColor: "#14b8a6", endColor: "#2dd4bf", angle: 165 },
-    { name: "Cyan", key: "cyan", startColor: "#06b6d4", endColor: "#22d3ee", angle: 180 },
-    { name: "Sky", key: "sky", startColor: "#0ea5e9", endColor: "#38bdf8", angle: 195 },
-    { name: "Blue", key: "blue", startColor: "#3b82f6", endColor: "#60a5fa", angle: 225 }
+    {
+      name: "Purple",
+      key: "purple",
+      startColor: "#6366f1",
+      endColor: "#818cf8",
+      angle: 270,
+    },
+    {
+      name: "Indigo",
+      key: "indigo",
+      startColor: "#4f46e5",
+      endColor: "#6366f1",
+      angle: 285,
+    },
+    {
+      name: "Violet",
+      key: "violet",
+      startColor: "#7c3aed",
+      endColor: "#a78bfa",
+      angle: 300,
+    },
+    {
+      name: "Fuchsia",
+      key: "fuchsia",
+      startColor: "#d946ef",
+      endColor: "#e879f9",
+      angle: 315,
+    },
+    {
+      name: "Pink",
+      key: "pink",
+      startColor: "#ec4899",
+      endColor: "#f472b6",
+      angle: 330,
+    },
+    {
+      name: "Rose",
+      key: "rose",
+      startColor: "#f43f5e",
+      endColor: "#fb7185",
+      angle: 345,
+    },
+    {
+      name: "Red",
+      key: "red",
+      startColor: "#ef4444",
+      endColor: "#f87171",
+      angle: 0,
+    },
+    {
+      name: "Orange",
+      key: "orange",
+      startColor: "#f59e0b",
+      endColor: "#fbbf24",
+      angle: 30,
+    },
+    {
+      name: "Amber",
+      key: "amber",
+      startColor: "#f59e0b",
+      endColor: "#fbbf24",
+      angle: 45,
+    },
+    {
+      name: "Lime",
+      key: "lime",
+      startColor: "#84cc16",
+      endColor: "#a3e635",
+      angle: 75,
+    },
+    {
+      name: "Green",
+      key: "green",
+      startColor: "#10b981",
+      endColor: "#34d399",
+      angle: 120,
+    },
+    {
+      name: "Emerald",
+      key: "emerald",
+      startColor: "#059669",
+      endColor: "#10b981",
+      angle: 135,
+    },
+    {
+      name: "Teal",
+      key: "teal",
+      startColor: "#14b8a6",
+      endColor: "#2dd4bf",
+      angle: 165,
+    },
+    {
+      name: "Cyan",
+      key: "cyan",
+      startColor: "#06b6d4",
+      endColor: "#22d3ee",
+      angle: 180,
+    },
+    {
+      name: "Sky",
+      key: "sky",
+      startColor: "#0ea5e9",
+      endColor: "#38bdf8",
+      angle: 195,
+    },
+    {
+      name: "Blue",
+      key: "blue",
+      startColor: "#3b82f6",
+      endColor: "#60a5fa",
+      angle: 225,
+    },
   ];
 
   // Store the original theme for hover preview
@@ -150,7 +246,10 @@ function initColorPicker() {
       const x4 = centerX + innerRadius * Math.cos(endAngle);
       const y4 = centerY + innerRadius * Math.sin(endAngle);
 
-      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      const path = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "path",
+      );
       const pathData = `
         M ${x1} ${y1}
         L ${x2} ${y2}
@@ -167,18 +266,27 @@ function initColorPicker() {
       path.style.cursor = "pointer";
 
       // Create gradient for this segment
-      const gradient = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
+      const gradient = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "linearGradient",
+      );
       gradient.setAttribute("id", `gradient-${theme.key}`);
       gradient.setAttribute("x1", "0%");
       gradient.setAttribute("y1", "0%");
       gradient.setAttribute("x2", "100%");
       gradient.setAttribute("y2", "100%");
 
-      const stop1 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+      const stop1 = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "stop",
+      );
       stop1.setAttribute("offset", "0%");
       stop1.setAttribute("stop-color", theme.startColor);
 
-      const stop2 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+      const stop2 = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "stop",
+      );
       stop2.setAttribute("offset", "100%");
       stop2.setAttribute("stop-color", theme.endColor);
 
@@ -197,14 +305,16 @@ function initColorPicker() {
       path.addEventListener("mouseleave", () => {
         isPreviewingColor = false;
         document.body.setAttribute("data-color-theme", originalTheme);
-        const originalThemeObj = themes.find(t => t.key === originalTheme);
+        const originalThemeObj = themes.find((t) => t.key === originalTheme);
         selectedColorName.textContent = originalThemeObj?.name || "Theme";
       });
 
       // Add click handler to confirm selection
       path.addEventListener("click", () => {
         // Remove active class from all paths
-        colorWheel.querySelectorAll("path").forEach(p => p.classList.remove("active"));
+        colorWheel
+          .querySelectorAll("path")
+          .forEach((p) => p.classList.remove("active"));
         path.classList.add("active");
 
         // Update theme and save as original
@@ -242,7 +352,6 @@ function initColorPicker() {
   });
 }
 
-
 // ==================== Clock & Date ====================
 function updateClock() {
   const now = new Date();
@@ -256,9 +365,8 @@ function updateClock() {
   hours = hours ? hours : 12;
   hours = String(hours).padStart(2, "0");
 
-  document.getElementById(
-    "clock"
-  ).textContent = `${hours}:${minutes}:${seconds} ${ampm}`;
+  document.getElementById("clock").textContent =
+    `${hours}:${minutes}:${seconds} ${ampm}`;
 
   const options = {
     weekday: "long",
@@ -268,7 +376,7 @@ function updateClock() {
   };
   document.getElementById("date").textContent = now.toLocaleDateString(
     "en-US",
-    options
+    options,
   );
 }
 
@@ -359,7 +467,7 @@ function initStats() {
   const statsKey = `stats_${today}`;
 
   let stats = JSON.parse(
-    localStorage.getItem(statsKey) || '{"tabs": 0, "searches": 0}'
+    localStorage.getItem(statsKey) || '{"tabs": 0, "searches": 0}',
   );
   stats.tabs++;
   localStorage.setItem(statsKey, JSON.stringify(stats));
@@ -377,7 +485,7 @@ function incrementSearchCount() {
   const today = new Date().toDateString();
   const statsKey = `stats_${today}`;
   let stats = JSON.parse(
-    localStorage.getItem(statsKey) || '{"tabs": 0, "searches": 0}'
+    localStorage.getItem(statsKey) || '{"tabs": 0, "searches": 0}',
   );
   stats.searches++;
   localStorage.setItem(statsKey, JSON.stringify(stats));
@@ -394,7 +502,7 @@ function updateTimerDisplay() {
   const minutes = Math.floor(timerSeconds / 60);
   const seconds = timerSeconds % 60;
   document.getElementById("timerDisplay").textContent = `${String(
-    minutes
+    minutes,
   ).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
@@ -641,7 +749,7 @@ function handleSearch(e) {
         window.location.href = `https://${query}`;
       } else {
         window.location.href = `https://www.google.com/search?q=${encodeURIComponent(
-          query
+          query,
         )}`;
       }
     }

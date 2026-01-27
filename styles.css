@@ -179,7 +179,11 @@ body.light-mode {
 }
 
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
@@ -364,8 +368,9 @@ body.light-mode .theme-toggle .moon-icon {
   border-radius: 24px;
   border: 1px solid var(--glass-border);
   padding: 28px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 
-              0 0 0 1px rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
   z-index: 999;
   opacity: 0;
   visibility: hidden;
@@ -388,7 +393,11 @@ body.light-mode .theme-toggle .moon-icon {
   color: var(--text-primary);
   margin-bottom: 20px;
   text-align: center;
-  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start),
+    var(--gradient-end)
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -453,7 +462,8 @@ body.light-mode .theme-toggle .moon-icon {
 }
 
 @keyframes pulseActive {
-  0%, 100% {
+  0%,
+  100% {
     filter: brightness(1.4) drop-shadow(0 0 10px currentColor);
     stroke-width: 4;
   }
@@ -480,17 +490,19 @@ body.light-mode .theme-toggle .moon-icon {
   height: 100px;
   border-radius: 50%;
   border: 3px solid var(--glass-border);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
-              inset 0 2px 8px rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 2px 8px rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   transition: all 0.3s ease;
 }
 
 .color-wheel:hover .color-wheel-center {
   border-color: var(--theme-primary);
-  box-shadow: 0 8px 32px var(--theme-glow),
-              inset 0 2px 8px rgba(255, 255, 255, 0.2),
-              0 0 24px var(--theme-glow);
+  box-shadow:
+    0 8px 32px var(--theme-glow),
+    inset 0 2px 8px rgba(255, 255, 255, 0.2),
+    0 0 24px var(--theme-glow);
   transform: translate(-50%, -50%) scale(1.08);
 }
 
@@ -498,23 +510,30 @@ body.light-mode .theme-toggle .moon-icon {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-  box-shadow: 0 4px 16px var(--theme-glow),
-              inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start),
+    var(--gradient-end)
+  );
+  box-shadow:
+    0 4px 16px var(--theme-glow),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
   transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   animation: colorPulse 3s ease-in-out infinite;
 }
 
 .color-wheel:hover .selected-color-preview {
   transform: scale(1.15);
-  box-shadow: 0 8px 28px var(--theme-glow),
-              inset 0 2px 6px rgba(255, 255, 255, 0.4),
-              0 0 32px var(--theme-glow);
+  box-shadow:
+    0 8px 28px var(--theme-glow),
+    inset 0 2px 6px rgba(255, 255, 255, 0.4),
+    0 0 32px var(--theme-glow);
   filter: brightness(1.2);
 }
 
 @keyframes colorPulse {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
     box-shadow: 0 4px 16px var(--theme-glow);
   }
@@ -531,7 +550,11 @@ body.light-mode .theme-toggle .moon-icon {
   text-transform: uppercase;
   letter-spacing: 1px;
   text-align: center;
-  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start),
+    var(--gradient-end)
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
