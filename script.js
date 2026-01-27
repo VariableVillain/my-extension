@@ -422,11 +422,13 @@ async function fetchQuote() {
       author: "Albert Einstein",
     },
     {
-      content: "The future belongs to those who believe in the beauty of their dreams.",
+      content:
+        "The future belongs to those who believe in the beauty of their dreams.",
       author: "Eleanor Roosevelt",
     },
     {
-      content: "It is during our darkest moments that we must focus to see the light.",
+      content:
+        "It is during our darkest moments that we must focus to see the light.",
       author: "Aristotle",
     },
   ];
@@ -598,7 +600,8 @@ function createBookmarkElement(bookmark) {
   icon.alt = "";
   icon.onerror = function () {
     // Replace with SVG fallback icon on error instead of hiding
-    this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%236366f1" stroke="%236366f1" stroke-width="2"%3E%3Ccircle cx="12" cy="12" r="10"/%3E%3Ctext x="12" y="16" text-anchor="middle" font-size="8" fill="white" font-family="Arial"%3E%3C/text%3E%3C/svg%3E';
+    this.src =
+      'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%236366f1" stroke="%236366f1" stroke-width="2"%3E%3Ccircle cx="12" cy="12" r="10"/%3E%3Ctext x="12" y="16" text-anchor="middle" font-size="8" fill="white" font-family="Arial"%3E%3C/text%3E%3C/svg%3E';
     this.style.display = "block";
   };
 

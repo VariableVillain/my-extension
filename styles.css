@@ -222,7 +222,9 @@ body {
   background: radial-gradient(circle, var(--gradient-start), transparent);
   top: -250px;
   left: -250px;
-  animation: float 28s infinite ease-in-out, glow 4s infinite ease-in-out;
+  animation:
+    float 28s infinite ease-in-out,
+    glow 4s infinite ease-in-out;
   animation-delay: 0s, 0s;
 }
 
@@ -232,7 +234,9 @@ body {
   background: radial-gradient(circle, var(--gradient-end), transparent);
   bottom: -200px;
   right: -200px;
-  animation: floatReverse 32s infinite ease-in-out, pulse-orb 5s infinite ease-in-out;
+  animation:
+    floatReverse 32s infinite ease-in-out,
+    pulse-orb 5s infinite ease-in-out;
   animation-delay: -7s, 0s;
 }
 
@@ -242,7 +246,9 @@ body {
   background: radial-gradient(circle, var(--theme-primary), transparent);
   top: 50%;
   left: 50%;
-  animation: float 24s infinite ease-in-out, glow 3.5s infinite ease-in-out;
+  animation:
+    float 24s infinite ease-in-out,
+    glow 3.5s infinite ease-in-out;
   animation-delay: -14s, 1s;
 }
 
@@ -252,7 +258,9 @@ body {
   background: radial-gradient(circle, var(--theme-secondary), transparent);
   top: 10%;
   right: -100px;
-  animation: floatDiagonal 30s infinite ease-in-out, pulse-orb 6s infinite ease-in-out;
+  animation:
+    floatDiagonal 30s infinite ease-in-out,
+    pulse-orb 6s infinite ease-in-out;
   animation-delay: -10s, 2s;
   opacity: 0.3;
 }
@@ -263,7 +271,9 @@ body {
   background: radial-gradient(circle, var(--theme-glow), transparent);
   bottom: 10%;
   left: -50px;
-  animation: floatReverse 26s infinite ease-in-out, glow 4.5s infinite ease-in-out;
+  animation:
+    floatReverse 26s infinite ease-in-out,
+    glow 4.5s infinite ease-in-out;
   animation-delay: -5s, 1.5s;
   opacity: 0.35;
 }
