@@ -399,8 +399,55 @@ async function fetchQuote() {
   const quoteText = document.getElementById("quoteText");
   const quoteAuthor = document.getElementById("quoteAuthor");
 
+  const fallbackQuotes = [
+    {
+      content: "The best way to predict the future is to create it.",
+      author: "Peter Drucker",
+    },
+    {
+      content:
+        "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+      author: "Winston Churchill",
+    },
+    {
+      content: "Believe you can and you're halfway there.",
+      author: "Theodore Roosevelt",
+    },
+    {
+      content: "The only way to do great work is to love what you do.",
+      author: "Steve Jobs",
+    },
+    {
+      content: "In the middle of difficulty lies opportunity.",
+      author: "Albert Einstein",
+    },
+    {
+      content: "The future belongs to those who believe in the beauty of their dreams.",
+      author: "Eleanor Roosevelt",
+    },
+    {
+      content: "It is during our darkest moments that we must focus to see the light.",
+      author: "Aristotle",
+    },
+  ];
+
+  function displayFallbackQuote() {
+    const randomQuote =
+      fallbackQuotes[Math.floor(Math.random() * fallbackQuotes.length)];
+    quoteText.textContent = `"${randomQuote.content}"`;
+    quoteAuthor.textContent = `— ${randomQuote.author}`;
+  }
+
   try {
-    const response = await fetch("https://api.quotable.io/quotes/random");
+    // Set a timeout for the fetch request
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
+
+    const response = await fetch("https://api.quotable.io/quotes/random", {
+      signal: controller.signal,
+    });
+
+    clearTimeout(timeoutId);
 
     if (!response.ok) throw new Error("Network response was not ok");
 
@@ -410,33 +457,8 @@ async function fetchQuote() {
     quoteText.textContent = `"${quote.content}"`;
     quoteAuthor.textContent = `— ${quote.author}`;
   } catch (error) {
-    const fallbackQuotes = [
-      {
-        content: "The best way to predict the future is to create it.",
-        author: "Peter Drucker",
-      },
-      {
-        content:
-          "Success is not final, failure is not fatal: it is the courage to continue that counts.",
-        author: "Winston Churchill",
-      },
-      {
-        content: "Believe you can and you're halfway there.",
-        author: "Theodore Roosevelt",
-      },
-      {
-        content: "The only way to do great work is to love what you do.",
-        author: "Steve Jobs",
-      },
-      {
-        content: "In the middle of difficulty lies opportunity.",
-        author: "Albert Einstein",
-      },
-    ];
-    const randomQuote =
-      fallbackQuotes[Math.floor(Math.random() * fallbackQuotes.length)];
-    quoteText.textContent = `"${randomQuote.content}"`;
-    quoteAuthor.textContent = `— ${randomQuote.author}`;
+    // Use fallback quote if API fails
+    displayFallbackQuote();
   }
 }
 
@@ -554,9 +576,12 @@ function initTimer() {
 function getFavicon(url) {
   try {
     const urlObj = new URL(url);
-    return `https://www.google.com/s2/favicons?domain=${urlObj.hostname}&sz=32`;
+    // Use DuckDuckGo favicon service as primary (more reliable than Google)
+    // Returns a default icon if favicon not found
+    return `https://icons.duckduckgo.com/ip3/${urlObj.hostname}.ico`;
   } catch (e) {
-    return 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/></svg>';
+    // Fallback to encoded SVG icon if URL is invalid
+    return 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"%3E%3Ccircle cx="12" cy="12" r="10"/%3E%3Cpath d="M12 6v6l4 2"/%3E%3C/svg%3E';
   }
 }
 
@@ -572,7 +597,9 @@ function createBookmarkElement(bookmark) {
   icon.className = "bookmark-icon";
   icon.alt = "";
   icon.onerror = function () {
-    this.style.display = "none";
+    // Replace with SVG fallback icon on error instead of hiding
+    this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%236366f1" stroke="%236366f1" stroke-width="2"%3E%3Ccircle cx="12" cy="12" r="10"/%3E%3Ctext x="12" y="16" text-anchor="middle" font-size="8" fill="white" font-family="Arial"%3E%3C/text%3E%3C/svg%3E';
+    this.style.display = "block";
   };
 
   const title = document.createElement("span");
