@@ -94,8 +94,142 @@ function initTheme() {
 function initColorPicker() {
   const pickerToggle = document.getElementById("colorPickerToggle");
   const pickerPanel = document.getElementById("colorPickerPanel");
-  const colorThemes = document.querySelectorAll(".color-theme");
+  const colorWheel = document.getElementById("colorWheel");
+  const selectedColorName = document.getElementById("selectedColorName");
 
+  // Define color themes with their data
+  const themes = [
+    { name: "Purple", key: "purple", startColor: "#6366f1", endColor: "#818cf8", angle: 270 },
+    { name: "Indigo", key: "indigo", startColor: "#4f46e5", endColor: "#6366f1", angle: 285 },
+    { name: "Violet", key: "violet", startColor: "#7c3aed", endColor: "#a78bfa", angle: 300 },
+    { name: "Fuchsia", key: "fuchsia", startColor: "#d946ef", endColor: "#e879f9", angle: 315 },
+    { name: "Pink", key: "pink", startColor: "#ec4899", endColor: "#f472b6", angle: 330 },
+    { name: "Rose", key: "rose", startColor: "#f43f5e", endColor: "#fb7185", angle: 345 },
+    { name: "Red", key: "red", startColor: "#ef4444", endColor: "#f87171", angle: 0 },
+    { name: "Orange", key: "orange", startColor: "#f59e0b", endColor: "#fbbf24", angle: 30 },
+    { name: "Amber", key: "amber", startColor: "#f59e0b", endColor: "#fbbf24", angle: 45 },
+    { name: "Lime", key: "lime", startColor: "#84cc16", endColor: "#a3e635", angle: 75 },
+    { name: "Green", key: "green", startColor: "#10b981", endColor: "#34d399", angle: 120 },
+    { name: "Emerald", key: "emerald", startColor: "#059669", endColor: "#10b981", angle: 135 },
+    { name: "Teal", key: "teal", startColor: "#14b8a6", endColor: "#2dd4bf", angle: 165 },
+    { name: "Cyan", key: "cyan", startColor: "#06b6d4", endColor: "#22d3ee", angle: 180 },
+    { name: "Sky", key: "sky", startColor: "#0ea5e9", endColor: "#38bdf8", angle: 195 },
+    { name: "Blue", key: "blue", startColor: "#3b82f6", endColor: "#60a5fa", angle: 225 }
+  ];
+
+  // Store the original theme for hover preview
+  let originalTheme = document.body.getAttribute("data-color-theme");
+  let isPreviewingColor = false;
+
+  // Create color wheel segments
+  function createColorWheel() {
+    const centerX = 150;
+    const centerY = 150;
+    const outerRadius = 140;
+    const innerRadius = 70;
+    const segmentCount = themes.length;
+    const anglePerSegment = (2 * Math.PI) / segmentCount;
+
+    colorWheel.innerHTML = "";
+
+    // Create defs element for gradients
+    const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+    colorWheel.appendChild(defs);
+
+    themes.forEach((theme, index) => {
+      const startAngle = index * anglePerSegment - Math.PI / 2;
+      const endAngle = (index + 1) * anglePerSegment - Math.PI / 2;
+
+      // Create path for each segment
+      const x1 = centerX + innerRadius * Math.cos(startAngle);
+      const y1 = centerY + innerRadius * Math.sin(startAngle);
+      const x2 = centerX + outerRadius * Math.cos(startAngle);
+      const y2 = centerY + outerRadius * Math.sin(startAngle);
+      const x3 = centerX + outerRadius * Math.cos(endAngle);
+      const y3 = centerY + outerRadius * Math.sin(endAngle);
+      const x4 = centerX + innerRadius * Math.cos(endAngle);
+      const y4 = centerY + innerRadius * Math.sin(endAngle);
+
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      const pathData = `
+        M ${x1} ${y1}
+        L ${x2} ${y2}
+        A ${outerRadius} ${outerRadius} 0 0 1 ${x3} ${y3}
+        L ${x4} ${y4}
+        A ${innerRadius} ${innerRadius} 0 0 0 ${x1} ${y1}
+        Z
+      `;
+
+      path.setAttribute("d", pathData);
+      path.setAttribute("fill", `url(#gradient-${theme.key})`);
+      path.setAttribute("data-theme", theme.key);
+      path.setAttribute("data-theme-name", theme.name);
+      path.style.cursor = "pointer";
+
+      // Create gradient for this segment
+      const gradient = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
+      gradient.setAttribute("id", `gradient-${theme.key}`);
+      gradient.setAttribute("x1", "0%");
+      gradient.setAttribute("y1", "0%");
+      gradient.setAttribute("x2", "100%");
+      gradient.setAttribute("y2", "100%");
+
+      const stop1 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+      stop1.setAttribute("offset", "0%");
+      stop1.setAttribute("stop-color", theme.startColor);
+
+      const stop2 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+      stop2.setAttribute("offset", "100%");
+      stop2.setAttribute("stop-color", theme.endColor);
+
+      gradient.appendChild(stop1);
+      gradient.appendChild(stop2);
+      defs.appendChild(gradient);
+
+      // Add hover handler for live preview
+      path.addEventListener("mouseenter", () => {
+        isPreviewingColor = true;
+        document.body.setAttribute("data-color-theme", theme.key);
+        selectedColorName.textContent = theme.name;
+      });
+
+      // Add mouse leave handler to restore original color
+      path.addEventListener("mouseleave", () => {
+        isPreviewingColor = false;
+        document.body.setAttribute("data-color-theme", originalTheme);
+        const originalThemeObj = themes.find(t => t.key === originalTheme);
+        selectedColorName.textContent = originalThemeObj?.name || "Theme";
+      });
+
+      // Add click handler to confirm selection
+      path.addEventListener("click", () => {
+        // Remove active class from all paths
+        colorWheel.querySelectorAll("path").forEach(p => p.classList.remove("active"));
+        path.classList.add("active");
+
+        // Update theme and save as original
+        document.body.setAttribute("data-color-theme", theme.key);
+        originalTheme = theme.key;
+        localStorage.setItem("colorTheme", theme.key);
+        selectedColorName.textContent = theme.name;
+        isPreviewingColor = false;
+      });
+
+      // Check if this is the current theme
+      const currentTheme = document.body.getAttribute("data-color-theme");
+      if (currentTheme === theme.key) {
+        path.classList.add("active");
+        selectedColorName.textContent = theme.name;
+        originalTheme = theme.key;
+      }
+
+      colorWheel.appendChild(path);
+    });
+  }
+
+  createColorWheel();
+
+  // Toggle panel
   pickerToggle.addEventListener("click", (e) => {
     e.stopPropagation();
     pickerPanel.classList.toggle("active");
@@ -106,22 +240,8 @@ function initColorPicker() {
       pickerPanel.classList.remove("active");
     }
   });
-
-  colorThemes.forEach((theme) => {
-    const colorName = theme.getAttribute("data-theme");
-
-    if (document.body.getAttribute("data-color-theme") === colorName) {
-      theme.classList.add("active");
-    }
-
-    theme.addEventListener("click", () => {
-      colorThemes.forEach((t) => t.classList.remove("active"));
-      theme.classList.add("active");
-      document.body.setAttribute("data-color-theme", colorName);
-      localStorage.setItem("colorTheme", colorName);
-    });
-  });
 }
+
 
 // ==================== Clock & Date ====================
 function updateClock() {

@@ -79,53 +79,16 @@
     <!-- Color Theme Picker -->
     <div class="color-picker-panel" id="colorPickerPanel">
       <div class="color-picker-header">Choose Your Theme</div>
-      <div class="color-themes">
-        <button class="color-theme" data-theme="purple">
-          <span
-            class="theme-preview"
-            style="background: linear-gradient(135deg, #6366f1, #818cf8)"
-          ></span>
-          <span>Purple</span>
-        </button>
-        <button class="color-theme" data-theme="blue">
-          <span
-            class="theme-preview"
-            style="background: linear-gradient(135deg, #3b82f6, #60a5fa)"
-          ></span>
-          <span>Blue</span>
-        </button>
-        <button class="color-theme" data-theme="green">
-          <span
-            class="theme-preview"
-            style="background: linear-gradient(135deg, #10b981, #34d399)"
-          ></span>
-          <span>Green</span>
-        </button>
-        <button class="color-theme" data-theme="pink">
-          <span
-            class="theme-preview"
-            style="background: linear-gradient(135deg, #ec4899, #f472b6)"
-          ></span>
-          <span>Pink</span>
-        </button>
-        <button class="color-theme" data-theme="orange">
-          <span
-            class="theme-preview"
-            style="background: linear-gradient(135deg, #f59e0b, #fbbf24)"
-          ></span>
-          <span>Orange</span>
-        </button>
-        <button class="color-theme" data-theme="red">
-          <span
-            class="theme-preview"
-            style="background: linear-gradient(135deg, #ef4444, #f87171)"
-          ></span>
-          <span>Red</span>
-        </button>
+      <div class="color-wheel-container">
+        <svg class="color-wheel" viewBox="0 0 300 300" id="colorWheel">
+          <!-- Color wheel will be drawn by JavaScript -->
+        </svg>
+        <div class="color-wheel-center">
+          <div class="selected-color-preview" id="selectedColorPreview"></div>
+          <div class="selected-color-name" id="selectedColorName">Purple</div>
+        </div>
       </div>
     </div>
-
-    <!-- (Floating quote moved into the widgets area — removed from fixed top) -->
 
     <div class="container">
       <!-- Left Sidebar: Bookmarks -->
@@ -173,7 +136,7 @@
             />
           </div>
 
-          <!-- Right Widgets Section -->
+          <!-- Widgets Section -->
           <div class="widgets-section">
             <!-- Weather Widget -->
             <div class="widget glass-card">
@@ -198,8 +161,7 @@
               </div>
             </div>
 
-            <!-- Stats Widget -->
-            <!-- Quote Widget (moved into widgets area) -->
+            <!-- Quote Widget -->
             <div class="widget glass-card">
               <div class="widget-header">
                 <span class="widget-icon">💭</span>
