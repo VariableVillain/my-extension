@@ -412,6 +412,63 @@ body:hover .cursor-glow {
   opacity: 1;
 }
 
+/* Signature */
+.signature {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  font-size: 1rem;
+  font-family: "Playwrite India Guides", cursive;
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 0px;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  z-index: 100;
+  pointer-events: none;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shine 3s infinite;
+}
+
+.signature:hover {
+  opacity: 1;
+  color: var(--theme-primary);
+  border-color: var(--theme-primary);
+  box-shadow: 0 4px 16px var(--theme-glow);
+  animation: shine 1.5s infinite;
+}
+
+@keyframes shine {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Responsive Signature */
+@media (max-width: 768px) {
+  .signature {
+    bottom: 12px;
+    right: 12px;
+    font-size: 0.9rem;
+    padding: 6px 10px;
+  }
+}
+
 /* Glassmorphism Cards */
 .glass-card {
   background: var(--glass-bg);
