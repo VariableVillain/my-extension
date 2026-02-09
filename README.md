@@ -1,68 +1,54 @@
-# My Extension
+# Modern Dashboard New Tab
 
-A small browser extension built with plain HTML, CSS and JavaScript. This repository contains the minimal files needed to run the extension locally and load it as an unpacked extension in Chromium-based browsers (Chrome, Edge) or Firefox (with minor manifest edits).
+A visually rich new tab extension that replaces the browser new tab with a modern dashboard. It blends productivity widgets with a dynamic, animated UI.
 
-**Contents**
+Author: Bhagabat Mahapatra
 
-- `index.html`: The extension's main HTML file (popup or UI page).
-- `manifest.json`: Browser extension manifest describing permissions and entry points.
-- `script.js`: JavaScript logic for the extension.
-- `styles.css`: Styling for the extension UI.
+## Project Details
 
-**Installation (Load Unpacked in Chrome/Edge)**
+- Extension type: New tab override (Manifest V3)
+- Tech stack: HTML, CSS, JavaScript
+- Entry point: `index.html`
+- Manifest: `manifest.json`
 
-1. Open your Chromium browser and go to `chrome://extensions/` (or `edge://extensions/`).
-2. Enable **Developer mode** (top-right).
-3. Click **Load unpacked** and select the `my-extension` folder (the directory that contains `manifest.json`).
-4. The extension should now appear in the toolbar. Open the extension UI (popup or page) to verify it works.
+## Features
 
-**Local Preview (optional)**
-If your extension UI page (`index.html`) needs to be tested in a regular browser tab, you can run a simple static server from the project root:
+- New tab dashboard UI with glassmorphism styling and animated background
+- Live clock and date
+- Fast search box with URL detection and Google search fallback
+- Bookmarks sidebar with folders and hover tooltips
+- Weather widget powered by `wttr.in`
+- Inspiration quote widget (ZenQuotes with Quotable fallback)
+- Focus timer (25-minute Pomodoro) with pause and reset
+- Theme toggle (light/dark) with persistent preference
+- Color theme picker with live preview and persistence
+- Particle background and cursor glow effects
 
-```bash
-# Windows (cmd.exe)
-python -m http.server 8000
-```
+## Permissions and External Services
 
-Then open `http://localhost:8000/index.html` in your browser.
+- `bookmarks` permission to read browser bookmarks
+- Quote API: `https://zenquotes.io` and fallback `https://api.quotable.io`
+- Weather API: `https://wttr.in`
+- Favicons: `https://icons.duckduckgo.com`
 
-**Development**
+## Install (Load Unpacked)
 
-- Edit `script.js`, `styles.css`, and `index.html` as needed.
-- After changes, reload the unpacked extension page (`chrome://extensions/`) and click the refresh icon for your extension, or toggle it off and on to reload.
+1. Open `chrome://extensions/` (or `edge://extensions/`).
+2. Enable Developer mode.
+3. Click Load unpacked and select this folder.
+4. Open a new tab to see the dashboard.
 
-**Project Structure**
+## Project Structure
 
 ```
 my-extension/
-├─ index.html
-├─ manifest.json
-├─ script.js
-└─ styles.css
+- index.html
+- manifest.json
+- script.js
+- styles.css
+- README.md
 ```
 
-**Manifest Notes**
+## Credits
 
-- Check `manifest.json` for the extension name, version, and required permissions.
-- If the manifest is version 2 and the browser requires v3, update it according to the target browser's docs.
-
-**Troubleshooting**
-
-- If the extension doesn't load: open the extensions page and look for errors flagged under the extension tile.
-- If script errors occur: open the browser console in the extension popup or in the background page (via the Extensions page -> "service worker" / "background page").
-- Permissions issues: ensure the `manifest.json` lists only the permissions you need.
-
-**Contributing**
-
-- Make edits, test locally by loading unpacked, and submit pull requests if you plan to share or publish this repository.
-
-**License**
-This project does not include a license file. Add a `LICENSE` if you intend to open-source this project.
-
----
-
-If you want, I can also:
-
-- Add a short `README` badge and a `LICENSE` file.
-- Open `manifest.json` and extract the extension `name` and `description` into this `README.md` automatically.
-- Create a tiny dev script to start a local server and open the popup in a test tab.
+Created and maintained by Bhagabat Mahapatra.
