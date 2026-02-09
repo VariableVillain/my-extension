@@ -4,7 +4,15 @@
   "version": "1.0.0",
   "description": "A beautiful, modern dashboard for your new tab with bookmarks, search, and widgets",
   "permissions": ["bookmarks"],
-  "host_permissions": ["https://*/*"],
+  "host_permissions": [
+    "https://api.quotable.io/*",
+    "https://wttr.in/*",
+    "https://zenquotes.io/*",
+    "https://icons.duckduckgo.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https:; img-src 'self' data: https:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;"
+  },
   "chrome_url_overrides": {
     "newtab": "index.html"
   },

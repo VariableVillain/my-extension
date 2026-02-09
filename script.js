@@ -399,68 +399,37 @@ async function fetchQuote() {
   const quoteText = document.getElementById("quoteText");
   const quoteAuthor = document.getElementById("quoteAuthor");
 
-  const fallbackQuotes = [
-    {
-      content: "The best way to predict the future is to create it.",
-      author: "Peter Drucker",
-    },
-    {
-      content:
-        "Success is not final, failure is not fatal: it is the courage to continue that counts.",
-      author: "Winston Churchill",
-    },
-    {
-      content: "Believe you can and you're halfway there.",
-      author: "Theodore Roosevelt",
-    },
-    {
-      content: "The only way to do great work is to love what you do.",
-      author: "Steve Jobs",
-    },
-    {
-      content: "In the middle of difficulty lies opportunity.",
-      author: "Albert Einstein",
-    },
-    {
-      content:
-        "The future belongs to those who believe in the beauty of their dreams.",
-      author: "Eleanor Roosevelt",
-    },
-    {
-      content:
-        "It is during our darkest moments that we must focus to see the light.",
-      author: "Aristotle",
-    },
-  ];
+  const applyQuote = (text, author) => {
+    quoteText.textContent = `"${text}"`;
+    quoteAuthor.textContent = `\u2014 ${author || "Unknown"}`;
+  };
 
-  function displayFallbackQuote() {
-    const randomQuote =
-      fallbackQuotes[Math.floor(Math.random() * fallbackQuotes.length)];
-    quoteText.textContent = `"${randomQuote.content}"`;
-    quoteAuthor.textContent = `— ${randomQuote.author}`;
-  }
+  const fetchWithTimeout = async (url, timeoutMs = 5000) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) throw new Error("Network response was not ok");
+      return response.json();
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  };
 
   try {
-    // Set a timeout for the fetch request
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
-
-    const response = await fetch("https://api.quotable.io/quotes/random", {
-      signal: controller.signal,
-    });
-
-    clearTimeout(timeoutId);
-
-    if (!response.ok) throw new Error("Network response was not ok");
-
-    const data = await response.json();
+    const data = await fetchWithTimeout("https://zenquotes.io/api/random");
     const quote = Array.isArray(data) ? data[0] : data;
-
-    quoteText.textContent = `"${quote.content}"`;
-    quoteAuthor.textContent = `— ${quote.author}`;
+    if (!quote || !quote.q) throw new Error("Quote not found");
+    applyQuote(quote.q, quote.a);
   } catch (error) {
-    // Use fallback quote if API fails
-    displayFallbackQuote();
+    try {
+      const data = await fetchWithTimeout("https://api.quotable.io/random");
+      if (!data || !data.content) throw new Error("Quote not found");
+      applyQuote(data.content, data.author);
+    } catch (fallbackError) {
+      quoteText.textContent = "Unable to load inspiration right now.";
+      quoteAuthor.textContent = "";
+    }
   }
 }
 
@@ -812,7 +781,7 @@ function init() {
 
   document
     .getElementById("searchInput")
-    .addEventListener("keypress", handleSearch);
+    .addEventListener("keydown", handleSearch);
   document.getElementById("searchInput").focus();
   // Do not auto-request notification permission on load to avoid browser prompts.
 }
@@ -822,3 +791,5 @@ if (document.readyState === "loading") {
 } else {
   init();
 }
+
+
