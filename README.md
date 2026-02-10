@@ -49,6 +49,14 @@ my-extension/
 - README.md
 ```
 
+## Screenshots
+
+Dark theme:
+![Dark theme](image.png)
+
+Light theme:
+![Light theme](image-1.png)
+
 ## Credits
 
 Created and maintained by Bhagabat Mahapatra.

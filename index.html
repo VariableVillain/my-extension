@@ -15,6 +15,13 @@
   <body>
     <!-- Animated Background -->
     <div class="animated-bg">
+      <div class="bg-grid"></div>
+      <div class="bg-noise"></div>
+      <div class="bg-stars"></div>
+      <div class="bg-waves"></div>
+      <div class="bg-embers"></div>
+      <div class="bg-rain"></div>
+      <div class="bg-sunset"></div>
       <!-- Primary Gradient Orbs -->
       <div class="gradient-orb orb-1"></div>
       <div class="gradient-orb orb-2"></div>
@@ -82,6 +89,14 @@
       >
         🎨
       </button>
+
+      <button
+        class="background-toggle"
+        id="backgroundToggle"
+        aria-label="Choose background effect"
+      >
+        ✨
+      </button>
     </div>
 
     <!-- Color Theme Picker -->
@@ -95,6 +110,82 @@
           <div class="selected-color-preview" id="selectedColorPreview"></div>
           <div class="selected-color-name" id="selectedColorName">Purple</div>
         </div>
+      </div>
+    </div>
+
+    <!-- Background Effects Picker -->
+    <div class="background-panel" id="backgroundPanel">
+      <div class="background-header">
+        <div class="background-header-title">Background Effects</div>
+        <div class="background-header-sub" id="backgroundLive">
+          Hover to preview
+        </div>
+      </div>
+      <div class="background-options" id="backgroundOptions">
+        <button
+          class="background-option"
+          data-bg-effect="aurora"
+          data-bg-name="Aurora Glow"
+        >
+          <span class="effect-name">Aurora Glow</span>
+          <span class="effect-desc">Radiant gradients + drifting light</span>
+        </button>
+        <button
+          class="background-option"
+          data-bg-effect="grid"
+          data-bg-name="Neon Grid"
+        >
+          <span class="effect-name">Neon Grid</span>
+          <span class="effect-desc">Wireframe energy + waves</span>
+        </button>
+        <button
+          class="background-option"
+          data-bg-effect="mist"
+          data-bg-name="Soft Mist"
+        >
+          <span class="effect-name">Soft Mist</span>
+          <span class="effect-desc">Textured haze + glow</span>
+        </button>
+        <button
+          class="background-option"
+          data-bg-effect="cosmic"
+          data-bg-name="Cosmic Dust"
+        >
+          <span class="effect-name">Cosmic Dust</span>
+          <span class="effect-desc">Star field + depth</span>
+        </button>
+        <button
+          class="background-option"
+          data-bg-effect="minimal"
+          data-bg-name="Minimal Fade"
+        >
+          <span class="effect-name">Minimal Fade</span>
+          <span class="effect-desc">Clean, quiet focus</span>
+        </button>
+        <button
+          class="background-option"
+          data-bg-effect="embers"
+          data-bg-name="Ember Drift"
+        >
+          <span class="effect-name">Ember Drift</span>
+          <span class="effect-desc">Warm sparks + smoky glow</span>
+        </button>
+        <button
+          class="background-option"
+          data-bg-effect="rain"
+          data-bg-name="Rain Pulse"
+        >
+          <span class="effect-name">Rain Pulse</span>
+          <span class="effect-desc">Electric rain + cool haze</span>
+        </button>
+        <button
+          class="background-option"
+          data-bg-effect="sunset"
+          data-bg-name="Sunset Bloom"
+        >
+          <span class="effect-name">Sunset Bloom</span>
+          <span class="effect-desc">Golden horizon + blush mist</span>
+        </button>
       </div>
     </div>
 
@@ -193,3 +284,5 @@
     <script src="script.js"></script>
   </body>
 </html>
+
+

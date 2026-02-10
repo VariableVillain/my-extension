@@ -211,6 +211,55 @@ function initColorPicker() {
       endColor: "#60a5fa",
       angle: 225,
     },
+    {
+      name: "Yellow",
+      key: "yellow",
+      startColor: "#facc15",
+      endColor: "#fde047",
+      angle: 60,
+    },
+    {
+      name: "Mint",
+      key: "mint",
+      startColor: "#22c55e",
+      endColor: "#86efac",
+      angle: 150,
+    },
+    {
+      name: "Aqua",
+      key: "aqua",
+      startColor: "#22d3ee",
+      endColor: "#67e8f9",
+      angle: 195,
+    },
+    {
+      name: "Coral",
+      key: "coral",
+      startColor: "#fb7185",
+      endColor: "#fdba74",
+      angle: 15,
+    },
+    {
+      name: "Gold",
+      key: "gold",
+      startColor: "#f59e0b",
+      endColor: "#fcd34d",
+      angle: 45,
+    },
+    {
+      name: "Slate",
+      key: "slate",
+      startColor: "#64748b",
+      endColor: "#94a3b8",
+      angle: 250,
+    },
+    {
+      name: "Grape",
+      key: "grape",
+      startColor: "#9333ea",
+      endColor: "#c084fc",
+      angle: 310,
+    },
   ];
 
   // Store the original theme for hover preview
@@ -343,11 +392,106 @@ function initColorPicker() {
   pickerToggle.addEventListener("click", (e) => {
     e.stopPropagation();
     pickerPanel.classList.toggle("active");
+    const backgroundPanel = document.getElementById("backgroundPanel");
+    if (backgroundPanel) backgroundPanel.classList.remove("active");
   });
 
   document.addEventListener("click", (e) => {
     if (!pickerPanel.contains(e.target) && !pickerToggle.contains(e.target)) {
       pickerPanel.classList.remove("active");
+    }
+  });
+}
+
+// ==================== Background Effects ====================
+function initBackgroundEffects() {
+  const backgroundToggle = document.getElementById("backgroundToggle");
+  const backgroundPanel = document.getElementById("backgroundPanel");
+  const backgroundOptions = document.getElementById("backgroundOptions");
+  const backgroundLive = document.getElementById("backgroundLive");
+
+  if (!backgroundToggle || !backgroundPanel || !backgroundOptions) return;
+
+  const savedEffect = localStorage.getItem("bgEffect") || "aurora";
+  document.body.setAttribute("data-bg-effect", savedEffect);
+
+  let originalEffect = savedEffect;
+  let isPreviewing = false;
+
+  const setActiveOption = (effect) => {
+    backgroundOptions
+      .querySelectorAll(".background-option")
+      .forEach((btn) => btn.classList.remove("active"));
+    const activeBtn = backgroundOptions.querySelector(
+      `[data-bg-effect="${effect}"]`,
+    );
+    if (activeBtn) activeBtn.classList.add("active");
+
+    if (backgroundLive) {
+      const name =
+        activeBtn?.getAttribute("data-bg-name") ||
+        activeBtn?.textContent?.trim() ||
+        "Background Effects";
+      backgroundLive.textContent = name;
+    }
+  };
+
+  setActiveOption(savedEffect);
+
+  const previewEffect = (effect, name) => {
+    if (!effect) return;
+    isPreviewing = true;
+    document.body.setAttribute("data-bg-effect", effect);
+    if (backgroundLive && name) backgroundLive.textContent = name;
+  };
+
+  const restoreEffect = () => {
+    if (!isPreviewing) return;
+    document.body.setAttribute("data-bg-effect", originalEffect);
+    isPreviewing = false;
+    setActiveOption(originalEffect);
+  };
+
+  backgroundToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    backgroundPanel.classList.toggle("active");
+    const colorPanel = document.getElementById("colorPickerPanel");
+    if (colorPanel) colorPanel.classList.remove("active");
+  });
+
+  backgroundOptions.addEventListener("click", (e) => {
+    const button = e.target.closest(".background-option");
+    if (!button) return;
+    const effect = button.getAttribute("data-bg-effect");
+    const name = button.getAttribute("data-bg-name");
+    if (!effect) return;
+    document.body.setAttribute("data-bg-effect", effect);
+    localStorage.setItem("bgEffect", effect);
+    originalEffect = effect;
+    isPreviewing = false;
+    setActiveOption(effect);
+    if (backgroundLive && name) backgroundLive.textContent = name;
+  });
+
+  backgroundOptions.addEventListener("mouseover", (e) => {
+    const button = e.target.closest(".background-option");
+    if (!button) return;
+    const effect = button.getAttribute("data-bg-effect");
+    const name = button.getAttribute("data-bg-name");
+    previewEffect(effect, name);
+  });
+
+  backgroundOptions.addEventListener("mouseleave", () => {
+    restoreEffect();
+  });
+
+  document.addEventListener("click", (e) => {
+    if (
+      !backgroundPanel.contains(e.target) &&
+      !backgroundToggle.contains(e.target)
+    ) {
+      backgroundPanel.classList.remove("active");
+      restoreEffect();
     }
   });
 }
@@ -757,7 +901,8 @@ function handleSearch(e) {
 
 // ==================== Smooth Scrolling ====================
 function enableSmoothScroll() {
-  document.querySelectorAll(".sidebar, .widgets-section").forEach((element) => {
+  // Avoid smooth scrolling on the bookmarks sidebar to reduce scroll jank.
+  document.querySelectorAll(".widgets-section").forEach((element) => {
     element.style.scrollBehavior = "smooth";
   });
 }
@@ -768,6 +913,7 @@ function init() {
   initCursorGlow();
   initTheme();
   initColorPicker();
+  initBackgroundEffects();
   initStats();
   enableSmoothScroll();
 
