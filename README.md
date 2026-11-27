@@ -13,23 +13,26 @@ Author: Bhagabat Mahapatra
 
 ## Features
 
-- New tab dashboard UI with glassmorphism styling and animated background
-- Live clock and date
-- Fast search box with URL detection and Google search fallback
-- Bookmarks sidebar with folders and hover tooltips
-- Weather widget powered by `wttr.in`
-- Inspiration quote widget (ZenQuotes with Quotable fallback)
-- Focus timer (25-minute Pomodoro) with pause and reset
-- Theme toggle (light/dark) with persistent preference
-- Color theme picker with live preview and persistence
-- Particle background and cursor glow effects
+- New tab dashboard UI with glassmorphism styling, dark/light modes, and animated cosmic backdrop
+- Hue-sorted 23-theme color wheel with live hover preview, keyboard accessibility, and persistence
+- Live clock, greeting, date, daily tab/search counters, and 12h/24h + seconds toggles
+- Multi-engine search bar (Google, DuckDuckGo, Bing, Perplexity, YouTube), `!bang` shortcuts, `/` or `Ctrl+K` focus, and accurate URL/localhost detection
+- Pinned Quick Links / Speed Dial row seeded from Top Sites with add/remove support
+- Bookmarks sidebar with live search filter, persistent folder expansion, Chrome local `_favicon/` support, and hover tooltips
+- Weather widget powered by `wttr.in` with caching, °C/°F toggle, custom city support, and offline fallback state
+- Inspiration quote widget (ZenQuotes with Quotable & offline fallbacks), caching, refresh, and copy-to-clipboard
+- Persistent Focus Timer (25m Focus / 5m / 15m presets) synced across tabs with tab-title countdown, Web Audio chime, and opt-in notifications
+- Workspace widget with persistent Tasks checklist and Notes scratchpad
+- Settings panel for widgets, clock display, weather, bookmarks behavior, and reduced motion
 
 ## Permissions and External Services
 
 - `bookmarks` permission to read browser bookmarks
+- `favicon` permission to load cached site favicons locally
+- `topSites` permission to seed default quick links
 - Quote API: `https://zenquotes.io` and fallback `https://api.quotable.io`
 - Weather API: `https://wttr.in`
-- Favicons: `https://icons.duckduckgo.com`
+- Favicon fallback: `https://icons.duckduckgo.com`
 
 ## Install (Load Unpacked)
 

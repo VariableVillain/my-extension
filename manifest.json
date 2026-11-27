@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Modern Dashboard New Tab",
-  "version": "1.0.0",
-  "description": "A beautiful, modern dashboard for your new tab with bookmarks, search, and widgets",
-  "permissions": ["bookmarks"],
+  "version": "1.1.0",
+  "description": "A beautiful, modern dashboard for your new tab with bookmarks, search, quick links, and productivity widgets",
+  "permissions": ["bookmarks", "favicon", "topSites"],
   "host_permissions": [
     "https://api.quotable.io/*",
     "https://wttr.in/*",
@@ -17,8 +17,8 @@
     "newtab": "index.html"
   },
   "icons": {
-    "16": "ghost-custom.png",
-    "48": "ghost.png",
-    "128": "pumpkin.png"
+    "16": "icon-16.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
   }
 }
